@@ -2,48 +2,63 @@
   "use strict";
 
   // =========================================================================
-  // 1. VCARD (.VCF) ONE-TAP CONTACT DOWNLOAD
+  // 1. COPY CONTACT DETAILS TO CLIPBOARD (NO DOWNLOAD)
   // =========================================================================
-  function downloadVCard() {
-    var vCardLines = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:R;Surya;;Ms.;",
-      "FN:Ms. Surya R",
-      "ORG:Krish IT Solutions",
-      "TITLE:Business Development Manager",
-      "TEL;TYPE=CELL,VOICE:+971557359193",
-      "EMAIL;TYPE=WORK,INTERNET:surya.r@krishit.com",
-      "URL:https://www.krishit.com",
-      "ADR;TYPE=WORK:;;UAE | India | Oman | UK;;;;",
-      "NOTE:Technology. Innovation. Transformation. | SAP | AI | Digital Transformation",
-      "END:VCARD"
-    ];
+  function copyContactDetails() {
+    var contactText = [
+      "Ms. SURYA R",
+      "Business Development Manager",
+      "KRISH IT SOLUTIONS",
+      "Mobile: +971 557359193",
+      "Email: surya.r@krishit.com",
+      "Website: https://www.krishit.com",
+      "Global Presence: UAE | India | Oman | UK"
+    ].join("\n");
 
-    var blob = new Blob([vCardLines.join("\r\n")], {
-      type: "text/vcard;charset=utf-8"
-    });
-    var url = URL.createObjectURL(blob);
+    function onCopySuccess() {
+      var desktopLabel = document.getElementById("copyContactLabel");
+      var mobileLabel = document.getElementById("mobileCopyLabel");
 
-    var link = document.createElement("a");
-    link.href = url;
-    link.download = "Surya_R_Krish_IT_Solutions.vcf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+      if (desktopLabel) desktopLabel.textContent = "Contact Copied";
+      if (mobileLabel) mobileLabel.textContent = "Copied";
 
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1000);
+      showToast("Contact details copied to clipboard");
 
-    showToast("Contact card (.vcf) downloaded");
+      setTimeout(function () {
+        if (desktopLabel) desktopLabel.textContent = "Copy Contact Details";
+        if (mobileLabel) mobileLabel.textContent = "Copy Contact";
+      }, 2200);
+    }
+
+    function fallbackCopy() {
+      var tempInput = document.createElement("textarea");
+      tempInput.value = contactText;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        onCopySuccess();
+      } catch (err) {
+        showToast("Unable to copy contact details");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(contactText).then(onCopySuccess).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
   }
 
-  var saveVcfBtn = document.getElementById("saveVcfBtn");
-  var mobileSaveBtn = document.getElementById("mobileSaveBtn");
+  var copyContactBtn = document.getElementById("copyContactBtn");
+  var mobileCopyBtn = document.getElementById("mobileCopyBtn");
 
-  if (saveVcfBtn) saveVcfBtn.addEventListener("click", downloadVCard);
-  if (mobileSaveBtn) mobileSaveBtn.addEventListener("click", downloadVCard);
+  if (copyContactBtn) copyContactBtn.addEventListener("click", copyContactDetails);
+  if (mobileCopyBtn) mobileCopyBtn.addEventListener("click", copyContactDetails);
 
   // =========================================================================
   // 2. KRISHAI SOLUTIONS TAB SWITCHER (01 - 04)

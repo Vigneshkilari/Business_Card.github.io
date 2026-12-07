@@ -471,11 +471,11 @@ body {
   margin-top: 10px;
 }
 
-/* Highlights Strip */
+/* Highlights Strip (Fixed Icon Centering on Desktop & Mobile) */
 .highlights-strip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 14px;
   margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--border-light);
@@ -484,12 +484,12 @@ body {
 .highlight-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .highlight-icon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   background: var(--brand-ice-strong);
   color: var(--brand-navy);
@@ -497,18 +497,23 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  line-height: 0;
+  margin-top: 2px;
 }
 
-.highlight-item strong {
+.highlight-item > div strong {
   display: block;
   font-size: 0.88rem;
   color: var(--text-primary);
+  line-height: 1.3;
 }
 
-.highlight-item span {
+.highlight-item > div span {
   display: block;
   font-size: 0.8rem;
   color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
 }
 
 /* Services Grid */
