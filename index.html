@@ -530,21 +530,90 @@
   </div>
 
   <!-- Share / QR Code Modal -->
+  <!-- Save Contact Choice Modal (Zero-Fear Options) -->
+  <div id="saveModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="saveModalTitle">Save Ms. Surya R’s Contact</h3>
+          <p>Choose your preferred way to connect—no file download required</p>
+        </div>
+        <button type="button" id="closeSaveModalBtn" class="modal-close" aria-label="Close modal">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="save-options-list">
+        <a
+          href="https://wa.me/971557359193?text=Hi%20Surya%2C%20great%20connecting%20with%20you%20from%20Krish%20IT%20Solutions!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="save-option-btn save-option-featured"
+        >
+          <span class="save-option-icon">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <div class="save-option-text">
+            <strong>Save via WhatsApp</strong>
+            <span>Opens chat with greeting — instant UAE networking</span>
+          </div>
+        </a>
+
+        <a href="tel:+971557359193" class="save-option-btn">
+          <span class="save-option-icon">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <div class="save-option-text">
+            <strong>Open in Phone Keypad</strong>
+            <span>Pre-fills +971 557359193 to tap "Add to Contacts"</span>
+          </div>
+        </a>
+
+        <button type="button" id="copyDetailsBtn" class="save-option-btn">
+          <span class="save-option-icon">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </span>
+          <div class="save-option-text">
+            <strong>Copy Contact Details</strong>
+            <span>Copies phone, email, role &amp; website to clipboard</span>
+          </div>
+        </button>
+
+        <a href="assets/surya-r.vcf" class="save-option-btn">
+          <span class="save-option-icon">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><circle cx="12" cy="10" r="2"/><path d="M8 16c0-2 1.8-3 4-3s4 1 4 3"/></svg>
+          </span>
+          <div class="save-option-text">
+            <strong>One-Tap Contact Card (.vcf)</strong>
+            <span>Opens directly in iPhone &amp; Android Contacts</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share / Dual QR Code Modal -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="modalTitle">Share Virtual Business Card</h3>
-          <p>Scan QR code to open Ms. Surya R’s digital card</p>
+          <h3 id="modalTitle">Share or Scan Contact</h3>
+          <p id="qrSubtitle">Scan to open Ms. Surya R’s digital card</p>
         </div>
         <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">
           <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
+      <!-- Dual QR Toggle -->
+      <div class="qr-mode-tabs" role="tablist">
+        <button type="button" class="qr-mode-btn active" data-qr-mode="url">Website Card QR</button>
+        <button type="button" class="qr-mode-btn" data-qr-mode="vcard">Instant Contact QR</button>
+      </div>
+
       <div class="qr-box">
         <div id="qrcodeContainer" class="qr-canvas-wrap"></div>
-        <p class="qr-owner-label">Ms. SURYA R • Krish IT Solutions</p>
+        <p class="qr-owner-label" id="qrOwnerLabel">Ms. SURYA R • Krish IT Solutions</p>
       </div>
 
       <div class="modal-actions">

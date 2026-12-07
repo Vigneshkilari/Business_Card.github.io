@@ -976,3 +976,108 @@ body {
     bottom: 28px;
   }
 }
+
+
+/* ==========================================================================
+   SAVE CONTACT OPTIONS & DUAL QR TABS
+   ========================================================================== */
+.save-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.save-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--brand-ice);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.save-option-btn:hover {
+  background: var(--surface-white);
+  border-color: var(--brand-navy);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.save-option-featured {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+.save-option-featured:hover {
+  background: var(--brand-navy-dark);
+  border-color: var(--brand-navy-dark);
+  color: #FFFFFF;
+}
+
+.save-option-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-white);
+  color: var(--brand-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.save-option-featured .save-option-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.save-option-text strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.save-option-text span {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.qr-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--brand-ice);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  margin-bottom: 14px;
+}
+
+.qr-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.qr-mode-btn.active {
+  background: var(--brand-navy);
+  color: #FFFFFF;
+}
